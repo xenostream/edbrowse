@@ -288,7 +288,7 @@ a-b-c-d
 
 TIP: 모범 사례로 스크립트의 인수는 항상 작은 따옴표로 묶어 사용합니다. 셸 해석이 필요한 예제는 나중에 다룰 예정입니다.
 
-WARNING 
+[WARNING]
 ====
 입력 파일의 줄 끝이 \r\n (캐리지 리턴 및 줄 바꿈 문자)인 경우 처리하기 전에 입력 파일을 유닉스 스타일로 변환합니다. 자세한 설명과 해결 방법은 https://stackoverflow.com/q/45772525/4082052[stackoverflow: Why does my tool output overwrite itself and how do I fix it?^] 를 참조합니다.
 
