@@ -12,7 +12,7 @@ Author Name <piljin.kwon@gmail.com>
 :partnums:
 :sectnums:
 :sectlinks:
-:sectnumlevels: 4
+:sectnumlevels: 2
 :chapter-label: 
 :icons: font
 :imagesdir!: ./images
@@ -138,12 +138,14 @@ image::images/20261125_215427.jpg[align=center]
 
 sed 명령어의 이름은 ‘스트림 에디터(**s**tream **ed**itor)’ 에서 유래했습니다. 여기서 ‘스트림’ 이란 쉘 파이프를 통해 전달되는 데이터를 의미합니다. 따라서 이 명령어의 주요 기능은 표준 입력(_stdin_) 의 데이터를 텍스트 편집기로 처리하고 표준 출력(_stdout_)을 출력 대상으로 사용하는 것입니다. 현재는 파일 입력에 sed를 사용하거나 파일을 직접 편집하는 데도 흔히 사용됩니다.
 
-이 장은 최신 버전의 sed를 설치하는 방법을 설명하고 이어서 관련 문서에 대한 세부 정보를 다룹니다. 그 다음으로 가장 흔히 사용되는 기능인 _substitute_ 명령어에 대해 소개합니다. 이후의 장은 _substitute_ 명령어에 대한 자세한 내용을 다루고 다른 명령어와 명령줄 옵션에 대해 설명합니다. 또한 각 장 마지막에는 치트시트, 요약 및 연습 문제가 포함되어 있습니다.
+이 장은 최신 버전의 sed를 설치하는 방법을 설명하고 이어서 관련 문서에 대한 세부 정보를 다룹니다. 그 다음으로 가장 흔히 사용되는 기능인 _substitute_ 명령어에 대해 소개합니다. 
+
+이후의 장은 _substitute_ 명령어에 대한 자세한 내용을 다루고 다른 명령어와 명령줄 옵션에 대해 설명합니다. 또한 각 장 마지막에는 치트시트, 요약 및 연습 문제가 포함되어 있습니다.
 
 
 === Installation
 
-유닉스 계열의 시스템을 사용 중이면 대개 어떤 버전의 sed가 이미 설치되어 있을 것입니다. 이 책은 주로 “GNU sed” 에 대해 다룹니다. 다양한 구현체 간에는 구문과 기능에 차이가 있으므로 이 책에 제시된 예제를 따라 하려면 반드시 GNU sed를 사용해야 합니다.
+유닉스 계열의 시스템을 사용 중이면 대개 어떤 버전의 sed가 이미 설치되어 있을 것입니다. 이 책은 주로 “GNU sed” 에 대해 다룹니다. 다양한 구현체 간에는 구문과 기능에 차이가 있으므로 이 책에 제시된 예제를 따라 하려면 *반드시 GNU sed를 사용* 해야 합니다.
 
 GNU sed는 텍스트 생성 및 편집 도구의 일부이며 GNU/Linux 배포판에 기본적으로 포함되어 있습니다. 특정 버전을 설치하려면 https://www.gnu.org/software/sed/[gnu: sed 소프트웨어 페이지^]를 방문합니다. 버전 간 변경 사항에 대한 개요는 https://savannah.gnu.org/news/?group=sed[릴리스 노트^] 를, 특정 명령어가 예상대로 작동하지 않는다고 생각되면 https://debbugs.gnu.org/cgi/pkgreport.cgi?package=sed[버그 목록^] 을 참조합니다.
 
@@ -252,19 +254,19 @@ specified, then the standard input is read.
 
 === Editing standard input
 
-sed는 텍스트를 조작하는 다양한 명령어가 있습니다. _substitute_ 명령어는 가장 흔히 사용되는 연산으로 일치하는 부분을 다른 내용으로 대체하는 데 도움이 됩니다. 구문은 s/REGEXP/REPLACEMENT/FLAGS 이며, 여기서:
+sed는 텍스트를 조작하는 다양한 명령어가 있습니다. _substitute_ 명령어는 가장 흔히 사용되는 연산으로 일치하는 부분을 다른 내용으로 대체하는 데 도움됩니다. 구문은 `s/REGEXP/REPLACEMENT/FLAGS` 이며, 여기서:
 
-* s 는 _substitute_ 명령어를 의미합니다.
+* `s` 는 _substitute_ 명령어를 의미합니다.
 
-* / 는 명령어의 여러 부분을 구분하는 관용적인 구분자입니다.
+* `/` 는 명령어의 여러 부분을 구분하는 관용적인 구분자입니다.
 
-* REGEXP 는 정규식을 의미합니다.
+* `REGEXP` 는 정규식을 의미합니다.
 
-* REPLACEMENT 는 대체할 문자열을 의미합니다
+* `REPLACEMENT` 는 대체할 문자열을 의미합니다
 
-* FLAGS 는 명령어의 기본 동작을 변경하는 옵션입니다
+* `FLAGS` 는 명령어의 기본 동작을 변경하는 옵션입니다
 
-지금으로서는 “s 명령어가 검색 및 대체 작업에 사용된다” 는 점만 알아두면 충분합니다.
+지금은 “s 명령어가 검색 및 대체 작업에 사용된다!” 는 점만 알면 충분합니다.
 
 [source,bash]
 ----
@@ -284,13 +286,13 @@ $ printf '1,2,3,4\na,b,c,d\n' | sed 's/,/-/g'
 a-b-c-d
 ----
 
-위의 예제는 스트림 편집 기능을 보여주기 위해 printf 명령어를 사용해서 입력 데이터를 생성했습니다. 기본적으로 sed는 입력을 한 줄씩 처리합니다. 줄 바꿈 문자 \n 은 기본적으로 “줄 구분자” 로 사용됩니다. 첫 번째 sed 명령어는 , (쉼표)가 처음 나타나는 부분만 - (하이픈)로 대체합니다. 두 번째 명령어는 `g` 플래그(g 는 _global_ 을 의미)도 함께 사용했기 때문에 , 가 나타나는 모든 부분을 대체합니다.
+위의 예제는 스트림 편집 기능을 보여주기 위해 printf 명령어를 사용해서 입력 데이터를 생성했습니다. 기본적으로 sed는 입력을 한 줄씩 처리합니다. 줄 바꿈 문자 \n 은 기본적으로 “줄 구분자” 로 사용됩니다. 첫 번째 sed 명령어는 , (쉼표)가 처음 나타나는 부분만 - (하이픈)으로 대체합니다. 두 번째 명령어는 `g` 플래그(g 는 _global_ 을 의미)도 함께 사용했기 때문에 , 가 나타나는 모든 부분을 대체합니다.
 
-TIP: 모범 사례로 스크립트의 인수는 항상 작은 따옴표로 묶어 사용합니다. 셸 해석이 필요한 예제는 나중에 다룰 예정입니다.
+TIP: 모범 사례로 스크립트의 인수는 *항상 작은 따옴표로 묶어 사용* 합니다. 셸 해석이 필요한 예제는 나중에 다룰 예정입니다.
 
 [WARNING]
 ====
-입력 파일의 줄 끝이 \r\n (캐리지 리턴 및 줄 바꿈 문자)인 경우 처리하기 전에 입력 파일을 유닉스 스타일로 변환합니다. 자세한 설명과 해결 방법은 https://stackoverflow.com/q/45772525/4082052[stackoverflow: Why does my tool output overwrite itself and how do I fix it?^] 를 참조합니다.
+입력 파일의 줄 끝이 \r\n (캐리지 리턴 및 줄 바꿈 문자)인 경우 처리하기 전에 입력 파일을 유닉스 스타일로 변환해야 합니다. 자세한 설명과 해결 방법은 https://stackoverflow.com/q/45772525/4082052[stackoverflow: Why does my tool output overwrite itself and how do I fix it?^] 를 참조합니다.
 
 [source,bash]
 ----
@@ -307,7 +309,7 @@ $ printf '42\r\n' | file -
 
 === Editing file input
 
-sed라는 이름은 스트림 편집(**s**tream **ed**iting)에서 유래했지만 일반적으로 sed를 파일 편집에 사용하는 경우가 많습니다. 이를 위해 하나 이상의 입력 파일 이름을 인수로 전달할 수 있습니다. - 를 사용해서 표준 입력(_stdin_)을 입력 소스 중 하나로 지정할 수 있습니다. 기본적으로 수정된 데이터는 표준 출력(_stdout_) 스트림으로 전송되며 입력 파일은 수정되지 않습니다! ‘파일 인플레이스 편집’ 장에서 변경 사항을 원본 파일에 다시 적용하는 방법에 대해 다룰 것입니다.
+sed라는 이름은 스트림 편집(**s**tream **ed**iting)에서 유래했지만 일반적으로 sed를 파일 편집에 사용하는 경우가 많습니다. 이를 위해 하나 이상의 입력 파일 이름을 인수로 전달할 수 있습니다. - (하이픈)을 사용해서 표준 입력(_stdin_)을 입력 소스 중 하나로 지정할 수 있습니다. 기본적으로 수정된 데이터는 표준 출력(_stdout_) 스트림으로 전송되며 입력 파일은 수정되지 않습니다! ‘파일 인플레이스 편집’ 장에서 변경 사항을 원본 파일에 다시 적용하는 방법에 대해 다룰 것입니다.
 
 NOTE: example_files 디렉터리는 예제에 사용된 모든 파일이 포함되어 있습니다.
 
@@ -318,13 +320,13 @@ Hi there
 Have a nice day
 
 # 각 줄마다 'day' 가 처음 나오는 부분을 'weekend' 로 변경
-$ sed ‘s/day/weekend/’ greeting.txt
+$ sed 's/day/weekend/' greeting.txt
 Hi there
 Have a nice weekend
 
 # 'e' 가 나오는 모든 부분을 'E' 로 변경합니다
 # 수정된 데이터를 다른 파일로 리디렉션합니다
-$ sed ‘s/e/E/g’ greeting.txt > out.txt
+$ sed 's/e/E/g' greeting.txt > out.txt
 $ cat out.txt
 Hi thErE
 HavE a nicE day
@@ -348,7 +350,9 @@ HavE a nicE day
 |sed ‘s/,/-/g’                 |모든 , 를 - 로 바꾸기
 |===
 
-이 입문 장은 설치 과정, 문서, 그리고 명령줄에서 sed를 사용해서 텍스트를 검색하고 바꾸는 방법을 다루었습니다. 다음 장들은 명령줄 텍스트 처리에서 sed를 중요한 도구로 만들어 주는 좀 더 많은 명령어와 기능을 배울 것입니다. 그중 하나가 바로 파일을 원본에서 직접 편집하는 기능이며 이에 대해서는 다음 장에서 다룰 예정입니다.
+이 입문 장은 설치 과정, 문서 그리고 명령줄에서 sed를 사용해서 텍스트를 검색하고 바꾸는 방법을 다루었습니다. 
+
+다음 장들은 명령줄 텍스트 처리에서 sed를 중요한 도구로 만들어 주는 좀 더 많은 명령어와 기능을 배울 것입니다. 그중 하나가 바로 파일을 원본에서 직접 편집하는 기능이며 이에 대해서는 다음 장에서 다룰 예정입니다.
 
 
 === Interactive exercises
@@ -388,22 +392,21 @@ They ate five apples and five mangoes
 [source,bash]
 ----
 $ cat hex.txt
-시작 주소: 0xA0, func1 주소: 0xA0
-종료 주소: 0xFF, func2 주소: 0xB0
+start address: 0xA0, func1 address: 0xA0
+end address: 0xFF, func2 address: 0xB0
 
 # 여러 명령어를 지정하는 방법을 이미 알고 있다면,
 # 더 나은 해결책은 다음과 같습니다: sed ‘s/0xA0/0x50/g; s/0xFF/0x7F/g’ hex.txt
 $ sed ‘s/0xA0/0x50/g’ hex.txt | sed ‘s/0xFF/0x7F/g’
-시작 주소: 0x50, func1 주소: 0x50
-종료 주소: 0x7F, func2 주소: 0xB0
+start address: 0x50, func1 address: 0x50
+end address: 0x7F, func2 address: 0xB0
 ----
 
-*4)* _substitute_ 명령어는 문자열을 검색하고 대체합니다. 하나 이상의 문자를 다른 대응되는 문자 집합으로 매핑해야 할 때는 `y` 명령어를 사용할 수 있습니다. 매뉴얼에서 인용하면 다음과 같습니다.
+*4)* _substitute_ 명령어는 문자열을 검색하고 대체합니다. 하나 이상의 문자를 대응되는 다른 문자 집합으로 매핑할 때는 `y` 명령어를 사용할 수 있습니다. 매뉴얼에서 인용하면 다음과 같습니다.
 
-[sidebar]
---
+****
 y/src/dst/ 패턴 영역(_passtern space_)에서 소스 문자(_source-chars_) 중 하나와 일치하는 모든 문자를 대상 문자(_dest-chars_)의 대응되는 문자로 변환합니다.
---
+****
 
 `y` 명령어를 사용해서 주어진 입력 문자열을 변환하면 아래와 같은 출력 문자열을 얻을 수 있습니다.
 
@@ -419,11 +422,11 @@ gOAl nEw UsEr sIt EAt dInnEr
 
 [source,bash]
 ----
-$ echo ‘a sunny day’ | sed s/sunny day/cloudy day/
-sed: -e expression #1, char 7: `s' 명령이 종료되지 않음
+$ echo 'a sunny day' | sed s/sunny day/cloudy day/
+sed: -e expression #1, char 7: unterminated `s' command
 
 # 예상 출력
-$ echo ‘a sunny day’ | sed ‘s/sunny day/cloudy day/’
+$ echo 'a sunny day' | sed ##### add your solution here
 a cloudy day
 ----
 
@@ -434,12 +437,10 @@ a cloudy day
 
 지금까지 살펴본 예제는 sed의 출력 결과가 터미널에 표시되거나 다른 파일로 리디렉션되었습니다. 이 장은 `-i` 명령줄 옵션을 사용해서 변경 내용을 입력 파일에 다시 기록하는 방법에 대해 설명합니다. 이 옵션을 구성해서 원본 내용의 백업을 생성하거나 생성하지 않고 입력 파일을 변경할 수 있습니다. 백업이 필요한 경우 원본 파일 이름에 접두사나 접미사 또는 둘 다를 추가할 수 있습니다. 또한 백업 파일은 필요에 따라 동일한 디렉터리나 다른 디렉터리에 저장할 수 있습니다.
 
-NOTE: example_files 디렉터리는 예제에서 사용된 모든 파일이 포함되어 있습니다.
-
 
 === With backup
 
-`-i` 옵션의 인수로 확장자가 지정되면 입력 파일의 원래 내용이 지정된 확장자에 따라 보존됩니다. 예를 들어, 입력 파일이 ip.txt 이고 `-i.orig` 를 사용하면 백업 파일의 이름은 ip.txt.orig 가 됩니다.
+`-i` 옵션의 인수로 확장자가 지정되면 입력 파일의 원래 내용은 지정된 확장자 파일에 보존됩니다. 예를 들어, 입력 파일이 ip.txt 이고 `-i.orig` 를 사용하면 백업 파일의 이름은 ip.txt.orig 가 됩니다.
 
 [source,bash]
 ----
@@ -467,7 +468,9 @@ blue delight
 
 === Without backup
 
-때로는 백업을 원하지 않는 경우도 있습니다. 이런 경우, 인수를 지정하지 않고 `-i` 옵션을 사용할 수 있습니다. 단, 변경 내용은 되돌릴 수 없으므로 주의해야 합니다. 실제 파일에 `-i` 옵션을 적용하기 전에 샘플 입력으로 명령어를 미리 테스트하는 것이 좋습니다. 또한 백업을 생성한 후 diff 프로그램을 사용해서 차이점을 비교한 다음 백업을 삭제할 수도 있습니다.
+때로는 백업을 원하지 않는 경우도 있습니다. 이런 경우, 인수를 지정하지 않고 `-i` 옵션만 사용할 수 있습니다. 하지만, 변경 내용은 되돌릴 수 없으므로 주의해야 합니다. 
+
+실제 파일에 `-i` 옵션을 적용하기 전에 샘플 입력으로 명령어를 테스트하는 것이 좋습니다. 또한 백업을 생성한 후 diff 프로그램을 사용해서 차이점을 비교한 다음 백업 파일을 삭제할 수도 있습니다.
 
 [source,bash]
 ----
@@ -494,6 +497,7 @@ $ cat f1.txt
 have a nice day
 bad morning
 what a pleasant evening
+
 $ cat f2.txt
 worse than ever
 too bad
@@ -506,6 +510,7 @@ $ cat f1.txt
 have a nice day
 good morning
 what a pleasant evening
+
 $ cat f2.txt
 worse than ever
 too good
@@ -513,7 +518,7 @@ too good
 
 === Prefix backup name
 
-`-i` 옵션의 인자에서 * 문자는 “특수 문자” 입니다. 이 문자는 입력 파일 이름으로 대체됩니다. 이는 백업 파일 이름에 접미사 대신 접두사를 사용해야 할 때 유용합니다. 또는 그 밖의 필요한 조합을 사용할 때도 마찬가지입니다.
+`-i` 옵션의 인자에서 * 문자는 “특수 문자” 입니다. 이 문자는 "입력 파일 이름으로 대체" 됩니다. 백업 파일 이름에 접미사 대신 접두사를 사용할 때 유용합니다. 또는 그 밖의 필요한 조합을 사용할 때도 마찬가지입니다.
 
 [source,bash]
 ----
@@ -521,7 +526,7 @@ $ ls *colors*
 colors.txt  colors.txt.bkp
 
 # * 문자는 쉘에서 특수 문자로 사용되므로 작은따옴표를 사용해야 합니다.
-$ sed -i'bkp.*‘ 's/green/yellow/’ colors.txt
+$ sed -i'bkp.*' 's/green/yellow/' colors.txt
 
 $ ls *colors*
 bkp.colors.txt  colors.txt  colors.txt.bkp
@@ -530,7 +535,7 @@ bkp.colors.txt  colors.txt  colors.txt.bkp
 
 === Place backups in a different directory
 
-* 기호를 사용하면 백업 파일을 입력 파일의 상위 디렉터리가 아닌 다른 디렉터리에 저장할 수 있습니다. 이 기능이 작동하려면 백업 디렉터리가 미리 존재해야 합니다.
++*+ 기호를 사용해서 백업 파일을 입력 파일의 상위 디렉터리가 아닌 다른 디렉터리에 저장할 수 있습니다. 이 기능이 작동하려면 백업 디렉터리가 존재해야 합니다.
 
 [source,bash]
 ----
@@ -543,17 +548,17 @@ f1.txt  f2.txt
 
 === Cheatsheet and summary
 
-[%autowidth]
+[cols="15%,~"]
 |===
 |참고             |설명
 
 |-i               |처리 후 변경 사항을 원본 파일에 다시 기록합니다. 한 번 변경된 내용은 되돌릴 수 없으므로 이 옵션을 사용할 때는 주의합니다.
-|-i.bkp           |직접 편집 외에도 원본 내용을 파일로 보존합니다. 파일 이름은 입력 파일 이름에 .bkp 확장자를 붙여 생성됩니다.
+|-i.bkp           |직접 편집 외에 원본의 내용을 백업 파일로 보존합니다. 파일 이름은 입력 파일 이름에 .bkp 확장자를 붙여 생성됩니다.
 |-i'bkp.*'        |여기서 * 는 입력 파일 이름으로 대체됩니다. 따라서 접미사 대신 접두사를 추가할 수 있는 방법을 제공합니다
 |-i'backups/*'    |이 옵션은 백업 사본을 원본 디렉터리 대신 다른 기존 디렉터리에 저장합니다
 |===
 
-이 장은 파일을 제자리에서 편집할 때 유용한 `-i` 옵션에 대해 다루었습니다. 이 옵션은 특히 자동화 스크립트에서 유용합니다. 하지만 백업을 생성하지 않고 이 옵션을 사용할 경우 실제 파일에 적용하기 전에 반드시 sed 명령을 테스트하시기 바랍니다. 
+이 장은 파일을 제자리에서 편집할 때 유용한 `-i` 옵션에 대해 다루었습니다. 이 옵션은 특히 자동화 스크립트에서 유용합니다. 하지만 백업을 생성하지 않고 이 옵션을 사용할 경우 실제 파일에 적용하기 전에 반드시 sed 명령을 테스트하기 바랍니다. 
 
 다음 장은 sed의 필터링 기능과 이를 통해 모든 줄이 아닌 특정 입력 줄에만 명령을 적용하는 방법을 배우게 될 것입니다.
 
@@ -572,12 +577,13 @@ $ sed -i.orig 's/in/an/g' text.txt
 $ cat text.txt
 can ran want plant
 tan fan fit mane lane
+
 $ cat text.txt.orig
 can ran want plant
 tin fin fit mine line
 ----
 
-*2)* 입력 파일 text.txt 에서 'an' 이 나오는 모든 부분을 'in' 으로 바꾸고 변경된 내용을 text.txt 파일에 직접 다시 저장하십시오. 이 연습 문제에서는 백업 파일을 생성하지 마십시오. 이 문제를 시작하기 전에 “이전 연습 문제를 해결해야 한다” 는 점에 유의하십시오.
+*2)* 입력 파일 text.txt 에서 'an' 이 나오는 모든 부분을 'in' 으로 바꾸고 변경된 내용을 text.txt 파일에 직접 다시 저장하십시오. 이 연습 문제에서는 백업 파일을 생성하지 마십시오. 이 문제를 시작하기 전에 “이전 연습 문제를 해결해야 한다” 는 점에 유의합니다.
 
 [source,bash]
 ----
@@ -589,6 +595,7 @@ $ sed -i 's/an/in/g' text.txt
 $ cat text.txt
 cin rin wint plint
 tin fin fit mine line
+
 $ diff text.txt text.txt.orig
 1c1
 < cin rin wint plint
@@ -612,6 +619,7 @@ bla bla 2015 bla
 blah 2018 blah
 bla bla bla
 copyright: 2019
+
 $ cat 2018_copyright.txt.bkp
 bla bla 2015 bla
 blah 2018 blah
@@ -628,9 +636,9 @@ $ echo '5 bananas' > -ibkp.txt
 $ sed -ibkp.* 's/2/two/' b1.txt
 ----
 
-명령줄에서 따옴표로 묶이지 않은 문자열은 “셸에 의해 해석” 됩니다. 따라서 -ibkp.* 는 -ibkp.txt 로 확장됩니다(이름이 -ibkp. 로 시작하는 파일이 존재하기 때문입니다). 그 결과 백업 파일 이름이 b1.txtbkp.txt 가 됩니다(bkp.txt 가 b1.txt 에 추가될 접미사로 처리되기 때문입니다). 백업 파일 이름을 bkp.b1.txt 로 만들려면 sed -i'bkp.*‘ 's/2/two/’ b1.txt 같이 올바르게 사용해야 합니다.
+명령줄에서 따옴표로 묶이지 않은 문자열은 “셸에 의해 해석” 됩니다. 따라서 -ibkp.* 는 -ibkp.txt 로 확장됩니다(이름이 -ibkp. 로 시작하는 파일이 존재하기 때문입니다). 그 결과 백업 파일 이름이 b1.txtbkp.txt 가 됩니다(bkp.txt 가 b1.txt 에 추가될 접미사로 처리되기 때문입니다). 백업 파일 이름을 bkp.b1.txt 로 만들려면 sed -i'bkp.*‘ 's/2/two/’ b1.txt 같이 올바르게 인용해서 사용해야 합니다.
 
-*5)* 입력 파일 pets.txt 에서 각 줄의 첫 번째 “I like” 를 제거하고 변경된 내용을 pets.txt 파일에 다시 기록하십시오. 원본 내용은 bkp 디렉터리 내에 동일한 파일 이름으로 저장되야 합니다. “현재 작업 디렉터리에 bkp 디렉터리가 존재하는지 여부를 알 수 없다” 고 가정합니다.
+*5)* 입력 파일 pets.txt 에서 각 줄의 첫 번째 “I like” 를 제거하고 변경된 내용을 pets.txt 파일에 다시 기록합니다. 원본 내용은 bkp 디렉터리 내에 동일한 파일 이름으로 저장되야 합니다. “현재 작업 디렉터리에 bkp 디렉터리가 존재하는지 여부를 알 수 없다” 고 가정합니다.
 
 [source,bash]
 ----
@@ -646,6 +654,7 @@ $ cat pets.txt
 cats
 parrots
 dogs
+
 $ cat bkp/pets.txt
 I like cats
 I like parrots
@@ -657,60 +666,60 @@ I like dogs
 
 == Selective editing
 
-기본적으로 sed는 입력 내용 전체를 대상으로 작동합니다. 종종 입력 내용 중 특정 부분에만 작업을 적용하고 싶을 때가 있습니다. 이를 위해 sed는 grep, head, tail 같은 도구와 유사한 줄 필터링 기능이 있습니다. sed는 별다른 번거로움 없이 grep 의 필터링 기능 대부분을 구현할 수 있습니다. 또한 줄 번호를 기반으로 한 필터링, 두 패턴 사이의 줄 선택, 상대 주소 지정 등과 같은 추가 기능도 갖추고 있습니다. 함수형 프로그래밍에 익숙하다면 map, filter, reduce 패러다임을 접해 보셨을 것입니다. sed를 사용하는 전형적인 작업은 입력의 일부를 필터링한 다음 이를 수정(매핑)하는 것입니다. 때로는 이전 장의 예제에서 볼 수 있듯이 그 일부가 전체 입력인 경우도 있습니다.
+기본적으로 sed는 입력 내용 전체를 대상으로 지정해서 처리합니다. 종종 입력 내용 중 특정 부분에만 작업을 적용할 때가 있습니다. 이를 위해 sed는 grep, head, tail 같은 도구와 유사한 “줄 필터링” 기능이 있습니다. sed는 별다른 번거로움 없이 grep 의 필터링 기능 대부분을 구현할 수 있습니다. 또한 줄 번호를 기반으로 한 필터링, 두 패턴 사이의 줄 선택, 상대 주소 지정 같은 추가적인 기능도 갖추고 있습니다. 
+
+함수형 프로그래밍에 익숙하다면 map, filter, reduce 패러다임을 접했을 것입니다. sed를 사용하는 전형적인 작업은 입력의 일부를 필터링한 다음 이를 수정(매핑)하는 것입니다. 때로는 이전 장 예제처럼 일부가 전체 입력인 경우도 있습니다.
 
 NOTE: 가능한 경우 특정 기능에 최적화된 도구를 우선적으로 사용하는 것이 좋습니다. 동등한 줄 필터링 작업을 수행할 때 grep, head, tail 은 sed 에 비해 성능 면에서 더 우수합니다.
-
-NOTE: example_files 디렉토리는 예제에서 사용된 모든 파일이 포함되어 있습니다.
 
 
 === REGEXP filtering
 
-앞서 살펴본 것 같이 _substitute_ 명령어의 구문은 s/REGEXP/REPLACEMENT/FLAGS 입니다. /REGEXP/FLAGS 부분은 조건식으로 사용할 수 있으므로 해당 패턴과 일치하는 행에 대해서만 명령어가 실행되도록 처리할 수 있습니다.
+앞서 살펴본 것 같이 _substitute_ 명령어의 구문은 `s/REGEXP/REPLACEMENT/FLAGS` 입니다. /REGEXP/FLAGS 부분은 조건식으로 사용할 수 있으므로 해당 패턴과 일치하는 행에만 명령어가 실행되도록 처리할 수 있습니다.
 
 [source,bash]
 ----
-# 입력 행에 '2' 가 포함된 경우에만 쉼표를 하이픈으로 변경
-# 필터와 명령어 사이의 공백은 선택 사항입니다
-$ printf ‘1,2,3,4\na,b,c,d\n’ | sed ‘/2/ s/,/-/g’
+# 입력 행에 '2' 가 포함된 경우만 쉼표를 하이픈으로 변경합니다.
+# 필터와 명령어 사이의 공백은 “선택 사항” 입니다.
+$ printf '1,2,3,4\na,b,c,d\n' | sed '/2/ s/,/-/g'
 1-2-3-4
 a,b,c,d
 ----
 
-일치하는 줄 이외의 줄에 작업을 적용하려면 /REGEXP/FLAGS! 를 사용합니다.
+일치하는 줄 이외의 줄에 작업을 적용하려면 /REGEXP/FLAGS! (느낌표에 주의)를 사용합니다.
 
 [source,bash]
 ----
-# 입력 행에 '2' 가 포함되지 않은 경우 쉼표를 하이픈으로 변경
-# ! 앞뒤의 공백은 선택 사항
-$ printf ‘1,2,3,4\na,b,c,d\n’ | sed '/2/! s/,/-/g'
+# 입력 행에 '2' 가 포함되지 않은 경우 쉼표를 하이픈으로 변경합니다.
+# ! 앞뒤의 공백은 선택 사항입니다.
+$ printf '1,2,3,4\na,b,c,d\n' | sed '/2/! s/,/-/g'
 1,2,3,4
 a-b-c-d
 ----
 
-/REGEXP/ 는 필터를 정의하는 방법 중 하나이며 매뉴얼에서는 ‘주소(_address_)’ 라고 합니다. 다른 방법들은 이 장 뒷부분에서 다룰 예정입니다.
+/REGEXP/ 는 필터를 정의하는 방법 중 하나이며 매뉴얼에는 ‘주소(_address_)’ 라고 표현합니다. 다른 방법들은 이 장 뒷부분에서 다룰 예정입니다.
 
 NOTE: 정규 표현식에 대해서는 나중에 설명하겠습니다. 이 장에서 /REGEXP/ 필터링을 사용하는 예제들은 고정된 문자열(정확한 문자열 비교)만 사용합니다.
 
 
 === Delete command
 
-필터링된 줄을 삭제하려면 `d` 명령어를 사용합니다. “기본적으로 모든 입력 줄이 출력된다” 는 점을 기억합니다.
+필터링된 줄을 삭제하려면 `d` 명령어를 사용합니다. “기본적으로 모든 입력 줄이 출력된다?” 는 점을 항상 기억해야 합니다.
 
 [source,bash]
 ----
 # 다음 명령과 동일: grep -v ‘at’
-$ printf ‘sea\neat\ndrop\n’ | sed ‘/at/d’
+$ printf 'sea\neat\ndrop\n' | sed '/at/d'
 sea
 drop
 ----
 
-기본 grep 필터링을 적용하려면 `!d` 조합을 사용합니다. 때로는 부정 논리를 사용하는 것이 헷갈릴 수 있습니다. 이는 프로그래밍 언어에서 if 와 unless 조건문 중 하나를 선택하는 것과 마찬가지로 결국 “개인의 선호도에 따라 결정” 됩니다.
+grep 필터링을 적용하려면 `!d` 조합을 사용합니다. 때로는 부정 논리를 사용하는 것이 헷갈릴 수 있습니다. 이는 프로그래밍 언어에서 if 와 unless 조건문 중 하나를 선택하는 것과 마찬가지로 결국 “개인의 선호도에 따라 결정” 됩니다.
 
 [source,bash]
 ----
 # 다음 명령과 동일: grep ‘at’
-$ printf ‘sea\neat\ndrop\n’ | sed ‘/at/!d’
+$ printf 'sea\neat\ndrop\n' | sed '/at/!d'
 eat
 ----
 
@@ -719,7 +728,7 @@ NOTE: 주소 사용은 “선택 사항” 입니다. 예를 들어, sed ‘!d�
 [source,bash]
 ----
 # 다음 명령과 동일: cat greeting.txt
-$ sed ‘!d’ greeting.txt
+$ sed '!d' greeting.txt
 Hi there
 Have a nice day
 ----
@@ -727,7 +736,7 @@ Have a nice day
 
 === Print command
 
-필터링된 줄을 출력하려면 `p` 명령어를 사용합니다. 하지만 “기본적으로 모든 입력 줄이 출력된다” 는 점을 기억합니다. 따라서 이 명령어는 일반적으로 기본 출력 기능을 비활성화하는 `-n` 옵션과 함께 사용됩니다.
+필터링된 줄을 출력하려면 `p` 명령어를 사용합니다. 하지만 “기본적으로 모든 입력 줄이 출력된다!” 는 점을 항상 기억해야 합니다. 따라서 이 명령어는 일반적으로 기본 출력 기능을 비활성화하는 `-n` 옵션과 함께 사용됩니다.
 
 [source,bash]
 ----
@@ -752,11 +761,11 @@ listen to what I say
 go play in the park
 ----
 
-대체(_substitute_) 명령어는 `p` 를 플래그로 제공합니다. 이 경우 대체가 성공했을 때만 수정된 줄이 출력됩니다.
+대체(_substitute_) 명령어는 `p` 를 플래그를 제공합니다. 이 경우 대체가 성공했을 때만 수정된 줄이 출력됩니다.
 
 [source,bash]
 ----
-$ sed -n ‘s/warm/cool/gp’ rhymes.txt
+$ sed -n 's/warm/cool/gp' rhymes.txt
 it is a cool and cozy day
 
 # 필터 + 치환 + p 조합
@@ -770,7 +779,7 @@ come back before the sky turns dARK
 [source,bash]
 ----
 # 다음 명령과 동일: sed ‘/at/d’
-$ printf ‘sea\neat\ndrop\n’ | sed -n ‘/at/!p’
+$ printf 'sea\neat\ndrop\n' | sed -n '/at/!p'
 sea
 drop
 ----
@@ -780,7 +789,7 @@ drop
 [source,bash]
 ----
 # 모든 줄을 복제
-$ seq 2 | sed ‘p’
+$ seq 2 | sed 'p'
 1
 1
 2
@@ -795,7 +804,7 @@ $ seq 2 | sed ‘p’
 [source,bash]
 ----
 # 'say' 가 포함된 입력 행이 발견되면 종료합니다.
-$ sed ‘/say/q’ rhymes.txt
+$ sed '/say/q' rhymes.txt
 it is a warm and cozy day
 listen to what I say
 ----
@@ -805,7 +814,7 @@ listen to what I say
 [source,bash]
 ----
 # 일치하는 줄은 출력되지 않습니다
-$ sed ‘/say/Q’ rhymes.txt
+$ sed '/say/Q' rhymes.txt
 it is a warm and cozy day
 ----
 
@@ -813,22 +822,22 @@ tac 을 사용하면 파일 전체에서 검색 문자열이 마지막으로 나
 
 [source,bash]
 ----
-$ tac rhymes.txt | sed ‘/an/q’ | tac
+$ tac rhymes.txt | sed '/an/q' | tac
 Bread, Butter and Jelly
 Try them all before you perish
 ----
 
-선택적으로 종료 명령어와 함께 종료 상태(0~255)를 지정할 수 있습니다.
+선택적으로 종료 명령어에 종료 상태(0~255)를 지정할 수 있습니다.
 
 [source,bash]
 ----
-$ printf ‘sea\neat\ndrop\n’ | sed ‘/at/q2’
+$ printf 'sea\neat\ndrop\n' | sed '/at/q2'
 sea
 eat
 $ echo $?
 2
 
-$ printf ‘sea\neat\ndrop\n’ | sed ‘/at/Q3’
+$ printf 'sea\neat\ndrop\n' | sed '/at/Q3'
 sea
 $ echo $?
 3
@@ -844,28 +853,28 @@ WARNING: 여러 파일에 `q` 또는 `Q` 명령을 사용할 경우 주의해야
 [source,bash]
 ----
 # 수정된 줄뿐만 아니라 모든 입력 줄을 출력합니다.
-$ printf ‘sea\neat\ndrop\n’ | sed -n -e ‘p’ -e ‘s/at/AT/p’
+$ printf 'sea\neat\ndrop\n' | sed -n -e 'p' -e 's/at/AT/p'
 sea
 eat
 eAT
 drop
 
 # -e 대신 ; 를 사용한 위 예제와 동등한 명령어
-# ; 앞뒤의 공백은 선택 사항입니다
-$ printf ‘sea\neat\ndrop\n’ | sed -n ‘p; s/at/AT/p’
+# ; 앞뒤의 공백은 선택 사항입니다.
+$ printf 'sea\neat\ndrop\n' | sed -n 'p; s/at/AT/p'
 sea
 eat
 eAT
 drop
 ----
 
-리터럴 줄바꿈 문자를 사용해서 명령어를 구분할 수 있습니다. 여러 줄이 필요한 경우는 대신 sed 스크립트를 사용하는 것이 좋습니다.
+리터럴 줄바꿈 문자를 사용해서 명령어를 구분할 수 있습니다. 여러 줄이 필요한 경우 sed 스크립트를 사용하는 것이 더 좋습니다.
 
 [source,bash]
 ----
-# 여기서는 각 명령어가 리터럴 개행 문자로 구분됩니다
-# 기본 프롬프트 PS1 을 나타내는 $ 와 마찬가지로,
-# > 는 보조 프롬프트 PS2 를 나타냅니다
+# 여기서는 각 명령어가 리터럴 개행 문자로 구분됩니다.
+# 기본 프롬프트 PS1 을 나타내는 $ 문자와 마찬가지로,
+# > 문자는 보조 프롬프트 PS2 를 나타냅니다.
 $ sed -n '
 > /the/ s/ark/ARK/gp
 > s/warm/cool/gp
@@ -879,11 +888,11 @@ Cake, Butter and Jelly
 
 [WARNING]
 ====
-아래와 같이 출력에 줄이 중복될 수 있으므로 여러 검색 문자열의 조건부 OR 연산을 구성하기 위해 여러 명령어를 사용하지 마십시오. 이런 경우는 정규 표현식의 대안(_alternation_) 기능을 사용할 수 있습니다.
+아래와 같이 출력에 줄이 중복될 수 있으므로 여러 검색 문자열의 조건부 OR 연산을 구성하기 위해 여러 명령어를 사용하지 않아야 합니다. 이런 경우는 정규 표현식의 대안(_alternation_) 기능을 사용할 수 있습니다.
 
 [source,bash]
 ----
-$ sed -ne ‘/play/p’ -e ‘/ark/p’ rhymes.txt
+$ sed -ne '/play/p' -e '/ark/p' rhymes.txt
 go play in the park
 go play in the park
 come back before the sky turns dark
@@ -895,12 +904,12 @@ come back before the sky turns dark
 [source,bash]
 ----
 # {} 주변의 공백은 선택 사항입니다.
-$ printf ‘gates\nnot\nused\n’ | sed ‘/e/{s/s/*/g; s/t/*/g}’
+$ printf 'gates\nnot\nused\n' | sed '/e/{s/s/*/g; s/t/*/g}'
 ga*e*
 not
 u*ed
 
-$ sed -n ‘/the/{s/for/FOR/gp; /play/{p; s/park/PARK/gp}}’ rhymes.txt
+$ sed -n '/the/{s/for/FOR/gp; /play/{p; s/park/PARK/gp}}' rhymes.txt
 go play in the park
 go play in the PARK
 come back beFORe the sky turns dark
@@ -912,15 +921,15 @@ Try them all beFORe you perish
 [source,bash]
 ----
 # 다음 명령과 동일: grep ‘ark’ rhymes.txt | grep ‘play’
-$ sed -n ‘/ark/{/play/p}’ rhymes.txt
+$ sed -n '/ark/{/play/p}' rhymes.txt
 go play in the park
 
 # 다음 명령과 동일: grep ‘the’ rhymes.txt | grep ‘for’ | grep 'urn'
-$ sed -n ‘/the/{/for/{/urn/p}}’ rhymes.txt
+$ sed -n '/the/{/for/{/urn/p}}' rhymes.txt
 come back before the sky turns dark
 
 # 다음 명령과 동일: grep ‘for’ rhymes.txt | grep -v ‘sky’
-$ sed -n ‘/for/{/sky/!p}’ rhymes.txt
+$ sed -n '/for/{/sky/!p}' rhymes.txt
 Try them all before you perish
 ----
 
@@ -929,23 +938,23 @@ Try them all before you perish
 
 === Line addressing
 
-줄 번호도 필터링 기준으로 사용할 수 있습니다.
+줄 번호를 필터링 기준으로 사용할 수 있습니다.
 
 [source,bash]
 ----
 # 여기서 3 은 print 명령어의 주소를 나타냅니다.
-# 다음 명령어와 동일합니다: head -n3 rhymes.txt | tail -n1
-# 다음 명령어와 동일합니다: sed ‘3!d’
-$ sed -n ‘3p’ rhymes.txt
+# 다음 명령어와 동일: head -n3 rhymes.txt | tail -n1
+# 다음 명령어와 동일: sed ‘3!d’
+$ sed -n '3p' rhymes.txt
 go play in the park
 
-# 2번째와 6번째 줄 출력
-$ sed -n ‘2p; 6p’ rhymes.txt
+# 2번째와 6번째 줄을 출력합니다.
+$ sed -n '2p; 6p' rhymes.txt
 listen to what I say
 There are so many delights to cherish
 
-# 2번째 줄에만 치환 적용
-$ printf ‘gates\nnot\nused\n’ | sed ‘2 s/t/*/g’
+# 2번째 줄에만 치환을 적용합니다.
+$ printf 'gates\nnot\nused\n' | sed '2 s/t/*/g'
 gates
 no*
 used
@@ -970,11 +979,13 @@ $ seq 3542 4623452 | sed -n ‘250p; 2452{p; q}’
 3791
 5993
 
-# 다음은 시간 비교 예시입니다.
+# 다음은 처리 시간 비교 예시입니다.
 $ time seq 3542 4623452 | sed -n ‘2452{p; q}’ > f1
 real    0m0.005s
+
 $ time seq 3542 4623452 | sed -n ‘2452p’ > f2
 real    0m0.121s
+
 $ rm f1 f2
 ----
 
@@ -1005,7 +1016,7 @@ $ grep -n ‘the’ rhymes.txt
 9:Try them all before you perish
 
 # 일치하는 줄의 줄 번호만 출력합니다.
-# 기본 출력 기능을 피하기 위해 -n 옵션을 사용했다는 점에 유의하세요.
+# 기본 출력 기능을 피하기 위해 -n 옵션을 사용했다는 점에 유의합니다.
 $ sed -n ‘/the/=’ rhymes.txt
 3
 4
@@ -1063,7 +1074,7 @@ it is a warm and cozy day
 listen to what I say
 ----
 
-두 번째 필터링 조건이 일치하지 않으면 첫 번째 조건부터 입력 파일의 마지막 줄까지 시작하는 줄들이 일치하게 됩니다.
+두 번째 필터링 조건이 일치하지 않으면 첫 번째 조건부터 입력 파일의 마지막 줄까지의 줄들이 일치하게 됩니다.
 
 [source,bash]
 ----
@@ -1074,7 +1085,7 @@ Bread, Butter and Jelly
 Try them all before you perish
 ----
 
-두 번째 주소는 항상 첫 번째 주소가 일치한 줄 바로 다음 줄부터 필터링 조건으로만 사용됩니다. 예를 들어, 두 주소에 동일한 검색 패턴을 적용하면 출력 결과에는 최소 두 줄이 포함됩니다(입력에서 첫 번째 일치 줄 뒤에 다른 줄이 있다고 가정할 때).
+두 번째 주소는 항상 첫 번째 주소가 일치한 줄 바로 다음 줄부터 필터링 조건으로 사용됩니다. 예를 들어, 두 주소에 동일한 검색 패턴을 적용하면 출력 결과에는 최소 두 줄이 포함됩니다(입력에서 첫 번째 일치 줄 뒤에 다른 줄이 있다고 가정할 때).
 
 [source,bash]
 ----
@@ -1108,19 +1119,19 @@ listen to what I say
 
 === Relative addressing
 
-grep 명령어는 -A 옵션이 있어 일치하는 줄 뒤에 오는 줄들을 살펴볼 수 있습니다. sed 명령어도 두 번째 주소에 사용되는 번호 앞에 + 문자를 붙이면 비슷한 기능을 사용할 수 있습니다. grep 과 비교했을 때 한 가지 차이점은 “주변 줄들이 첫 번째 주소에 대한 새로운 일치를 유발하지 않는다” 는 점입니다.
+grep 명령어는 -A 옵션으로 일치하는 줄 뒤의 줄들을 살펴볼 수 있습니다. sed 명령어도 두 번째 주소에 사용되는 번호 앞에 + 문자를 붙이면 이와 비슷한 기능을 사용할 수 있습니다. grep 과 비교했을 때의 차이점은 “주변 줄들이 첫 번째 주소에 대한 새로운 일치를 유발하지 않는다!” 는 점입니다.
 
 [source,bash]
 ----
-# 'the'가 포함된 줄을 일치시키고 다음 줄도 함께 표시
+# 'the'가 포함된 줄을 일치시키고 다음 줄도 함께 표시합니다.
 # 다음 명령어와 동일하지 않음: grep -A1 --no-group-separator ‘the’
 $ sed -n ‘/the/,+1p’ rhymes.txt
 go play in the park
 come back before the sky turns dark
 Try them all before you perish
 
-# 첫 번째 주소는 줄 번호일 수도 있습니다
-# 스크립트에서 프로그래밍 방식으로 생성될 때 유용합니다
+# 첫 번째 주소는 줄 번호일 수도 있습니다.
+# 스크립트에서 프로그래밍 방식으로 생성할 때 유용합니다.
 $ sed -n ‘6,+2p’ rhymes.txt
 There are so many delights to cherish
 Apple, Banana and Cherry
@@ -1131,7 +1142,7 @@ Bread, Butter and Jelly
 
 [source,bash]
 ----
-# 짝수 행 출력
+# 짝수 행 출력합니다.
 $ seq 10 | sed -n ‘2~2p’
 2
 4
@@ -1139,7 +1150,7 @@ $ seq 10 | sed -n ‘2~2p’
 8
 10
 
-# 2+0*4, 2+1*4, 2+2*4 등(2, 6, 10 등)의 행 삭제
+# 2+0*4, 2+1*4, 2+2*4 등(2, 6, 10 등)의 행 삭제합니다.
 $ seq 7 | sed ‘2~4d’
 1
 3
@@ -1148,23 +1159,23 @@ $ seq 7 | sed ‘2~4d’
 7
 ----
 
-i,~j 를 사용하면(쉼표(,)에 유의) 의미가 완전히 달라집니다. 시작 주소 이후 j 의 배수인 가장 가까운 줄 번호가 끝 주소를 표시합니다. 시작 주소는 정규식(REGEXP) 기반 필터링으로도 지정할 수 있습니다.
+i,~j 를 사용하면(쉼표(,)에 유의) 의미가 완전 달라집니다. 시작 주소 이후 j 의 배수인 가장 가까운 줄 번호가 끝 주소를 표시합니다. 시작 주소는 정규식(REGEXP) 기반 필터링으로 지정할 수 있습니다.
 
 [source,bash]
 ----
-# 여기서는 4의 배수 중 가장 가까운 것이 4번째 줄입니다
+# 여기서는 4의 배수 중 가장 가까운 것은 4번째 줄입니다.
 $ seq 10 | sed -n ‘2,~4p’
 2
 3
 4
-# 여기서는 4의 배수 중 가장 가까운 것이 8번째 줄입니다
+# 여기서는 4의 배수 중 가장 가까운 것은 8번째 줄입니다.
 $ seq 10 | sed -n ‘5,~4p’
 5
 6
 7
 8
 
-# 'many'와 일치하는 줄은 6번째 줄이며, 3의 배수 중 가장 가까운 것은 9번째 줄입니다.
+# 'many' 와 일치하는 줄은 6번째 줄이며, 3의 배수 중 가장 가까운 것은 9번째 줄입니다.
 $ sed -n ‘/many/,~3p’ rhymes.txt
 There are so many delights to cherish
 Apple, Banana and Cherry
@@ -1176,19 +1187,29 @@ Try them all before you perish
 
 === n and N commands
 
-지금까지 살펴본 명령어들은 모두 “한 번에 한 줄씩만 처리” 했습니다. 주소 범위 옵션을 사용하면 여러 줄을 묶어 처리할 수 있지만 해당 그룹에 대해서도 명령어는 여전히 “한 줄씩 순차적으로 작동” 합니다. 명령어가 여러 줄로 구성된 문자열을 처리할 경우도 있습니다. 서문에 언급했듯이 이 책은 다중 줄 처리와 관련된 고급 명령어는 다루지 않을 것이며 이런 경우는 awk 나 perl 을 사용할 것을 “강력히 권장” 합니다. 하지만 이 절은 사용법이 비교적 간단하고 향후 장에도 자주 등장할 두 가지 명령어인 `n` 과 `N` 을 소개하겠습니다.
+지금까지 살펴본 명령어들은 모두 “한 번에 한 줄씩 처리” 했습니다. 주소 범위 옵션을 사용하면 여러 줄을 묶어 처리할 수 있지만 해당 그룹도 명령어는 여전히 “한 줄씩 순차적으로 작동” 합니다. 
+
+명령어는 여러 줄로 구성된 문자열을 처리할 경우도 있습니다. 서문에 언급했듯이 이 책은 다중 줄 처리와 관련된 고급 명령어는 다루지 않으며 이런 경우는 awk 나 perl 을 사용할 것을 “강력히 권장” 합니다. 하지만 이 절은 사용법이 비교적 간단하고 향후 장에도 자주 등장할 두 가지 명령어인 `n` 과 `N` 을 소개하겠습니다.
 
 또한 이 부분은 sed의 작동 원리에 대해 자세히 알아볼 수 있는 좋은 기회이기도 합니다. sed 매뉴얼의 https://www.gnu.org/software/sed/manual/sed.html#Execution-Cycle[sed의 작동 원리^] 부분을 인용하면 다음과 같습니다:
 
 ****
 sed는 두 개의 데이터 버퍼를 유지합니다: 활성 패턴 공간과 보조 홀드 공간입니다. 두 공간 모두 처음에는 비어 있습니다.
 
-sed는 입력의 각 줄에 대해 다음과 같은 주기를 반복하며 작동합니다. 먼저, sed는 입력 스트림에서 한 줄을 읽고 끝의 개행 문자를 제거한 후 이를 패턴 공간에 저장합니다. 그런 다음 명령이 실행됩니다. 각 명령은 주소가 연관될 수 있습니다. 주소는 일종의 조건 코드이며 명령이 실행되기 전에 조건이 충족되야만 해당 명령이 실행됩니다.
+sed는 입력의 각 줄에 다음과 같은 주기를 반복하면서 작동합니다. 
 
-스크립트의 끝까지 도달하면 `-n` 옵션이 사용되지 않는 한 패턴 공간의 내용이 출력 스트림으로 출력되며 제거된 끝 부분의 개행 문자가 다시 추가됩니다. 그런 다음 다음 입력 줄에 대한 다음 명령 주기가 시작됩니다.
+* 먼저, sed는 입력 스트림에서 한 줄을 읽고 끝의 개행 문자를 제거한 후 이를 패턴 공간에 저장합니다. 
+
+* 그런 다음 명령이 실행됩니다. 
+
+* 각 명령은 주소가 연관될 수 있습니다. 주소는 일종의 “조건 코드” 로 명령이 실행되기 전에 조건이 충족되야만 해당 명령이 실행됩니다.
+
+* 스크립트 끝에 도달하면 `-n` 옵션이 사용되지 않는 한 패턴 공간의 내용은 출력 스트림으로 출력되며 제거된 끝 부분의 개행 문자가 다시 추가됩니다. 
+
+* 그런 다음 다음 입력 줄에 대한 다음 번 명령 주기가 시작됩니다.
 ****
 
-지금까지 살펴본 모든 예제에서 패턴 공간 버퍼는 단 한 줄의 입력만 포함되어 있었습니다. `n` 및 `N` 명령어를 사용하면 패턴 공간의 내용을 변경하고 이 데이터 버퍼의 전체 내용에 대해 명령어를 실행할 수 있습니다. 예를 들어, 두 줄 이상의 내용을 한 번에 치환할 수 있습니다.
+지금까지 살펴본 모든 예제에서 패턴 공간 버퍼는 단 한 줄의 입력만 포함되어 있었습니다. `n` 및 `N` 명령어를 사용하면 패턴 공간의 내용을 변경하고 이 데이터 버퍼의 전체 내용에 명령어를 실행할 수 있습니다. 예를 들어, 두 줄 이상의 내용을 한 번에 치환할 수 있습니다.
 
 먼저, `n` 명령어부터 살펴보겠습니다. sed 매뉴얼의 ‘자주 사용되는 명령어’ 부분을 인용하면 다음과 같습니다.
 
@@ -1199,9 +1220,9 @@ sed는 입력의 각 줄에 대해 다음과 같은 주기를 반복하며 작�
 [source,bash]
 ----
 # 다음 명령어와 동일: sed -n '2~2p'
-# n 은 패턴 공간을 다음 입력 줄로 대체합니다
-# -n 옵션이 사용되었으므로 대체된 줄은 출력되지 않습니다
-# 그 다음 p 명령어가 새로운 줄을 출력합니다
+# n 은 패턴 공간을 다음 입력 줄로 대체합니다.
+# -n 옵션이 사용되었으므로 대체된 줄은 출력하지 않습니다.
+# 그 다음 p 명령어가 새로운 줄을 출력합니다.
 $ seq 10 | sed -n ‘n; p’
 2
 4
@@ -1209,10 +1230,10 @@ $ seq 10 | sed -n ‘n; p’
 8
 10
 
-# 줄에 't' 가 포함되면 패턴 공간을 다음 줄로 대체합니다
-# 이렇게 가져온 새 줄에서 모든 't' 를 'TTT' 로 치환
-# 치환된 줄은 't' 가 치환되지 않았다는 점에 유의합니다
-# 여기서는 -n 옵션이 사용되지 않았으므로 치환된 패턴 공간이 출력됩니다
+# 줄에 't' 가 포함되면 패턴 공간을 다음 줄로 대체합니다.
+# 이렇게 가져온 새 줄에서 모든 't' 를 'TTT' 로 치환합니다.
+# 치환된 줄은 't' 가 치환되지 않았다는 점에 유의합니다.
+# 여기서는 -n 옵션이 사용되지 않았으므로 치환된 패턴 공간이 출력됩니다.
 $ printf ‘gates\nnot\nused\n’ | sed ‘/t/{n; s/t/TTT/g}’
 gates
 noTTT
@@ -1229,7 +1250,7 @@ used
 [source,bash]
 ----
 # 다음 줄을 패턴 공간에 추가하고
-# 줄바꿈 문자를 콜론 문자로 치환합니다
+# 줄바꿈 문자를 콜론 문자로 치환합니다.
 $ seq 7 | sed ‘N; s/\n/:/’
 1:2
 3:4
@@ -1237,7 +1258,7 @@ $ seq 7 | sed ‘N; s/\n/:/’
 7
 
 # 줄에 'at' 이 포함되면 다음 줄이 패턴 공간에 추가되고
-# 버퍼에 있는 두 줄에 치환이 수행됩니다
+# 버퍼에 있는 두 줄에 치환이 수행됩니다.
 $ printf ‘gates\nnot\nused\n’ | sed ‘/at/{N; s/s\nnot/d/}’
 gated
 used
@@ -1251,26 +1272,26 @@ NOTE: 데이터 버퍼에 대해 자세히 알아보고 다양한 다중 행 명
 
 === Cheatsheet and summary
 
-[%autowidth]
+[cols="18%,~"]
 |===
 |참고                 |설명
 
 |ADDR cmd             |입력 행이 ADDR 조건을 만족할 때만 cmd 를 실행합니다. ADDR 은 REGEXP, 행 번호 또는 이들의 조합일 수 있습니다.
 |/at/d                |지정된 REGEXP 에 만족하는 모든 행을 삭제합니다.
 |/at/!d               |지정된 REGEXP 와 일치하는 행은 삭제하지 않습니다.
-|/twice/p             |주어진 정규 표현식에 따라 모든 줄을 출력합니다. 출력이 기본 동작이므로 일반적으로 p 는 -n 과 함께 사용됩니다
-|/not/ s/in/out/gp    |줄이 주어진 정규 표현식과 일치할 때만 치환하고 치환이 성공했을 때만 출력합니다
+|/twice/p             |주어진 정규 표현식에 따라 모든 줄을 출력합니다. 출력이 기본 동작이므로 일반적으로 p 는 -n 과 함께 사용됩니다.
+|/not/ s/in/out/gp    |줄이 주어진 정규 표현식과 일치할 때만 치환하고 치환이 성공했을 때만 출력합니다.
 |/if/q                |현재 패턴 공간을 출력한 후 즉시 종료합니다. 이후 입력 파일이 있더라도 처리되지 않습니다.
 |/if/Q                |현재 패턴 공간을 출력하지 않고 즉시 종료합니다.
-|/at/q2               |q 와 Q 모두 종료 코드로 0~255 를 추가로 사용할 수 있습니다.
+|/at/q2               |q 와 Q 모두 종료 코드로 0~255 를 추가로 지정할 수 있습니다.
 |-e ‘cmd1’ -e ‘cmd2’  |여러 명령을 차례로 실행합니다.
-|cmd1; cmd2           |여러 명령을 차례로 실행합니다 모든 명령이 이런 방식으로 구성될 수 있는 것은 아닙니다. 명령은 리터럴 개행 문자로 구분할 수도 있습니다
+|cmd1; cmd2           |여러 명령을 차례로 실행합니다. 모든 명령을 이런 방식으로 구성할 수 있는 것은 아닙니다. 명령을 리터럴 개행 문자로 구분할 수도 있습니다
 |ADDR {cmds}          |지정된 ADDR 에 실행할 하나 이상의 명령을 그룹화합니다. 그룹은 중첩될 수 있습니다. 예: /in/{/not/{/you/p}} 3개의 정규 표현식에 대한 조건부 AND 연산
-|2p                   |줄 주소 지정, 2번째 줄만 출력합니다.
+|2p                   |줄 주소 지정으로 2번째 줄만 출력합니다.
 |$                    |입력의 마지막 줄을 나타내는 특수 주소입니다.
 |2452{p; q}           |불필요한 줄 처리를 피하기 위해 조기에 종료합니다.
-|/not/=               |일치하는 줄 대신 줄 번호를 출력합니다.
-|ADDR1,ADDR2          |처리할 시작 및 종료 주소. ADDR2 가 일치하지 않으면 파일 끝까지의 줄이 처리됩니다
+|/not/=               |일치하는 줄의 내용 대신 줄 번호를 출력합니다.
+|ADDR1,ADDR2          |처리할 시작 및 종료 주소로 ADDR2 가 일치하지 않으면 파일 끝까지의 줄이 처리됩니다.
 |/are/,/by/p          |정규 표현식에 일치하는 모든 그룹의 줄을 출력합니다.
 |3,8d                 |3번부터 8번까지의 줄을 삭제합니다.
 |5,/use/p             |줄 번호와 정규 표현식을 함께 사용할 수 있습니다.
@@ -1278,14 +1299,14 @@ NOTE: 데이터 버퍼에 대해 자세히 알아보고 다양한 다중 행 명
 |ADDR,+N              |ADDR 에 일치하는 모든 줄과 그 뒤의 N개 줄입니다.
 |i~j                  |i 를 시작점으로 j 를 간격으로 하는 등차수열입니다.
 |ADDR,~j              |ADDR 에 일치하는 줄을 기준으로 j 의 가장 가까운 배수입니다.
-|패턴 공간            |활성 데이터 버퍼, 명령어는 이 내용을 대상으로 작동합니다
-|n                    |-n 옵션이 사용되지 않으면 패턴 공간이 출력됩니다. 그 후 패턴 공간은 입력의 다음 줄로 대체됩니다. 더 이상 입력이 없으면 다른 명령을 실행하지 않고 종료합니다.
-|N                    |패턴 공간에 줄바꿈(또는 -z 옵션 사용 시 NUL)을 추가합니다. 그 후 입력의 다음 줄을 뒤에 덧붙입니다. 더 이상 입력이 없으면 다른 명령을 실행하지 않고 종료합니다.
+|패턴 공간            |활성 데이터 버퍼, 명령어는 이 내용을 대상으로 작동합니다.
+|n                    |-n 옵션을 사용하지 않으면 패턴 공간이 출력됩니다. 이후 패턴 공간은 입력의 다음 줄로 대체됩니다. 더 이상 입력이 없으면 다른 명령을 실행하지 않고 종료합니다.
+|N                    |패턴 공간에 줄바꿈(또는 -z 옵션 사용 시 NUL)을 추가합니다. 이후 입력의 다음 줄을 뒤에 덧붙입니다. 더 이상 입력이 없으면 다른 명령을 실행하지 않고 종료합니다.
 |===
 
-이 장은 sed의 필터링 기능과, 전체 입력 내용이 아닌 관심 있는 행만 처리하기 위해 sed 명령어와 필터링을 어떻게 결합할 수 있는지 살펴봤습니다. 필터링은 정규식(REGEXP), 행 번호 또는 이 둘을 조합해서 지정할 수 있습니다. 또한 여러 sed 명령어를 조합하는 다양한 방법도 배웠습니다. 
+이 장은 sed의 필터링 기능과 전체 입력 내용이 아닌 관심 있는 행만 처리하기 위해 sed 명령어와 필터링을 어떻게 결합할 수 있는지 살펴봤습니다. 필터링은 정규식(REGEXP), 행 번호 또는 이 둘을 조합해서 지정할 수 있습니다. 또한 여러 sed 명령어를 조합하는 다양한 방법도 배웠습니다. 
 
-다음 장은 sed 명령어가 지원하는 정규식의 구문과 기능에 대해 배우게 될 것입니다.
+다음 장은 sed 명령어가 지원하는 정규식 구문과 기능에 대해 배우게 될 것입니다.
 
 
 
@@ -1333,7 +1354,7 @@ You are not funny
 
 [source,bash]
 ----
-# 다음 명령어도 사용할 수 있습니다: sed -n ‘2~5{p; n; n; p}’
+# 다음 명령어와 동일: sed -n ‘2~5{p; n; n; p}’
 $ seq 15 | sed -n ‘n; p; n; n; p; n’
 2
 4
@@ -1374,7 +1395,7 @@ $ seq 11 | sed ‘N; N; s/\n/-/g’
 11
 
 # 예상 출력
-# 다음 방법도 사용할 수 있습니다: sed ‘N; $!N; s/\n/-/g’
+# 다음 방법과 동일: sed ‘N; $!N; s/\n/-/g’
 $ seq 11 | sed ‘N; $!N; y/\n/-/’
 1-2-3
 4-5-6
@@ -1411,9 +1432,12 @@ This game is good
 You are funny
 ----
 
-*보너스* : 위의 입력 파일에 `sed -n ‘/is/,+1 p’ addr.txt` 명령어가 `grep -A1 ‘is’ addr.txt` 와 동일한 결과를 산출할까요? 그렇지 않다면 그 이유는 무엇일까요?
+.Bonus
+****
+위의 입력 파일에 sed -n ‘/is/,+1 p’ addr.txt 명령어가 grep -A1 ‘is’ addr.txt 와 동일한 결과를 산출할까요? 그렇지 않다면 이유는 무엇일까요?
 
 아니요! sed는 문맥 줄에서 'is' 와 일치시키지 않는 반면 grep 은 문맥 줄도 검색어를 일치시킵니다. 또한 일반적으로 grep 이 서로 다른 일치 그룹 사이에 구분 기호를 추가하지 않으려면 --no-group-separator 옵션을 사용해야 합니다.
+****
 
 *10)* 줄 번호가 1, 15, 29, 43 등의 순서를 따르는 모든 줄을 출력하되 줄에 숫자 4가 포함된 경우는 제외하십시오.
 
