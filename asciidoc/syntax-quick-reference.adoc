@@ -39,16 +39,14 @@ endif::[]
 * https://asciidocalive.draftview.app/[온라인 편집기2 - 베타]
 ====
 
-[TIP]
-이 문서는 AsciiDoc 언어 자체에 대한 설명서를 대체하기 위한 것이 아닙니다. 이 문서는 작성자가 글을 쓰는 도중에 참고할 수 있도록 제공하는 유용한 안내서입니다.
-가장 일반적인 구문과 사용 사례를 빠르게 짚어보는 참고 자료로 생각해 주시기 바랍니다. AsciiDoc 처리 과정이나 출력 형식으로 변환할 때 사용할 수 있는 옵션에 대해서는 자세히 다루지 않습니다.
+TIP: 이 문서는 AsciiDoc 언어 자체에 대한 설명서를 대체하기 위한 것이 아닙니다. 이 문서는 작성자가 글을 쓰는 도중에 참고할 수 있도록 제공된 유용한 안내서입니다. 가장 일반적인 구문과 사용 사례를 빠르게 짚어보는 참고 자료로 생각하시기 바랍니다. 따라서 `AsciiDoc` 의 처리 과정이나 출력 형식을 변환할 때 사용할 수 있는 옵션에 대해 자세히 다루지 않습니다.
 
-[IMPORTANT]
-이 페이지의 예시는 내장된 HTML 변환기가 생성한 출력 결과를 보여줍니다. AsciiDoc 변환기는 PDF, EPUB, DocBook과 같은 다른 출력 형식을 생성할 때 이에 상응하는 출력 결과를 생성해야 합니다.
+IMPORTANT: 이 페이지의 예시는 “내장된 HTML 변환기로 생성한 출력 결과” 를 보여줍니다. AsciiDoc 변환기는 PDF, EPUB, DocBook 같은 출력 형식을 생성할 때 이에 상응하는 출력 결과를 생성해야 합니다.
+
 
 == Paragraphs
 
-.일반 단락
+.일반 단락(줄바꿈)
 [#ex-normal]
 ----
 Paragraphs don't require special markup in AsciiDoc.
@@ -98,7 +96,7 @@ A normal paragraph.
  are preserved.
 ====
 
-.강제 줄바꿈
+.강제 줄바꿈({plus}, 옵션)
 [#ex-hardbreaks]
 ----
 Roses are red, +
@@ -120,7 +118,7 @@ A ruby is red.
 Java is black.
 ====
 
-.리드 문단
+.리드 문단(서문이후 첫 본문)
 [#ex-lead]
 ----
 [.lead]
@@ -138,11 +136,13 @@ This text will be styled as a lead paragraph (i.e., larger font).
 This paragraph will not be.
 ====
 
-TIP: 기본 Asciidoctor 스타일시트는 서문 첫 번째 단락에 역할이 지정되지 않은 경우, 해당 단락을 자동으로 https://docs.asciidoctor.org/asciidoc/latest/blocks/preamble-and-lead/[lead paragraph^] 스타일로 적용합니다.
+TIP: 기본 `Asciidoctor` 의 스타일시트는 서문(_preamble_) 첫 번째 단락에 별도의 역할이 지정되지 않은 경우 해당 단락을 자동으로 https://docs.asciidoctor.org/asciidoc/latest/blocks/preamble-and-lead/[lead paragraph^] 스타일로 적용합니다.
+
+
 
 == 텍스트 서식 지정
 
-.제한(경계)된 굵게, 기울임꼴 및 고정폭
+.제한(경계, 단독)된 굵게(*), 기울임꼴(_) 및 고정폭(`)
 [#ex-constrained]
 ----
 It has *strong* significance to me.
@@ -170,7 +170,7 @@ That *_really_* has to go.
 Can't pick one? Let's use them `*_all_*`.
 ====
 
-.제한(경계) 없는 굵게, 기울임꼴 및 고정폭 글꼴
+.제한(경계, 포함) 없는 굵게, 기울임꼴 및 고정폭 글꼴 - #2회# 사용
 [#ex-unconstrained]
 ----
 **C**reate, **R**ead, **U**pdate, and **D**elete (CRUD)
@@ -194,7 +194,7 @@ Don't pass generic ``Object``s to methods that accept ``String``s!
 It was Beatle**__mania__**!
 ====
 
-.강조, 밑줄, 취소선 및 사용자 정의 역할
+.강조(\#), 밑줄([.underline]#), 취소선([.line-through]#) 및 사용자 정의 역할
 [#ex-lines]
 ----
 Mark my words, #automation is essential#.
@@ -222,7 +222,7 @@ We need [.line-through]#ten# twenty VMs.
 A [.myrole]#custom role# must be fulfilled by the theme.
 ====
 
-.위첨자 및 아래첨자
+.윗첨자(^) 및 아래첨자(~)
 [#ex-sub-sup]
 ----
 ^super^script
@@ -316,9 +316,9 @@ https://chat.asciidoc.org[Discuss AsciiDoc,role=external,window=_blank]
 https://chat.asciidoc.org[Discuss AsciiDoc^]
 ====
 
-IMPORTANT: 대상이 `https:` 같은 URL 스키마로 시작할 경우 `link:` 매크로 접두사는 _필요하지_ 않습니다. URL 스키마 자체가 "`암시적인 매크로 접두사 역할`" 을 처리합니다.
+IMPORTANT: 대상이 `https:` 같은 URL 스키마로 시작할 경우 `link:` 매크로 접두사는 필요치 않습니다. URL 스키마 자체가 "`암시적인 매크로 접두사 역할`" 을 처리합니다.
 
-CAUTION: 링크 텍스트에 쉼표가 포함되고 그 뒤에 하나 이상의 명명된 속성이 오는 경우, 해당 텍스트를 큰따옴표로 묶어야 합니다. 그렇지 않으면 텍스트가 쉼표에서 잘리게 되며 나머지 텍스트는 속성 구문 분석에 포함됩니다.
+CAUTION: 링크 텍스트에 쉼표가 포함되고 뒤에 하나 이상의 명명된 속성이 오는 경우 해당 텍스트를 큰따옴표로 묶어야 합니다. 그렇지 않으면 텍스트가 쉼표에서 잘리며 나머지 텍스트는 속성 구문 분석에 포함됩니다.
 
 .공백 및 특수 문자가 포함된 URL
 ----
@@ -327,7 +327,7 @@ link:++https://example.org/?q=[a b]++[URL with special characters]
 https://example.org/?q=%5Ba%20b%5D[URL with special characters]
 ----
 
-.상대 경로 파일 링크
+.상대 경로를 사용한 파일 링크
 ----
 link:index.html[Docs]
 ----
@@ -342,7 +342,7 @@ link:\\server\share\whitepaper.pdf[Whitepaper]
 [[bookmark-a]]Inline anchors make arbitrary content referenceable.
 ----
 
-.교차 참조
+.교차 참조(asciidoc 참조)
 [#ex-xrefs]
 ----
 include::macros:example$xref.adoc[tag=b-base]
@@ -363,9 +363,11 @@ Refer to xref:document-b.adoc#section-b[Section B of Document B] for more inform
 If you never return from xref:document-b.adoc[Document B], we'll send help.
 ----
 
+
+
 == 문서 헤더
 
-https://docs.asciidoctor.org/asciidoc/latest/document/header/[문서 헤더^]는 선택 사항입니다. 헤더에는 빈 줄이 포함되면 안되고, 본문과 최소 한 줄의 빈 줄로 구분되야 합니다.
+https://docs.asciidoctor.org/asciidoc/latest/document/header/[문서 헤더^] 는 “선택 사항” 입니다. 헤더는 빈 줄이 포함되면 안되고 본문과 최소 한 줄의 빈 줄로 구분되야 합니다.
 
 .제목
 ----
@@ -407,9 +409,9 @@ This document provides...
 [#section-titles]
 == 섹션 제목
 
-문서 유형이 `article` (기본값)인 경우, 문서에는 0단계 섹션 제목(`=`) 하나만 있을 수 있으며, 이는 문서 제목(즉, doctitle)입니다.
+문서 유형이 `article` (기본값)인 경우 문서는 0단계 섹션 제목(`=`)이 하나만 있을 수 있으며 이는 문서의 제목(즉, doctitle)입니다.
 
-.기사 섹션 수준
+.기사(_article_) 섹션 수준
 [#ex-article]
 ----
 = Document Title (Level 0)
@@ -453,9 +455,9 @@ This document provides...
 == Another Level 1 Section Title
 ====
 
-`book` 문서 유형은 추가적인 레벨 0 섹션 제목을 가질 수 있으며, 이는 sections:parts.adoc[parts]로 해석됩니다. 적어도 하나의 파트가 존재하면 문서는 암묵적으로 다중 파트 책으로 간주됩니다.
+`book` 문서 유형은 추가적인 레벨 0 섹션 제목을 가질 수 있으며 이는 `parts` 로 해석됩니다. 적어도 하나의 파트가 존재하면 문서는 암묵적으로 다중 파트 책 유형으로 간주됩니다.
 
-.책의 섹션 수준
+.책(_book_) 섹션 수준
 ----
 = Document Title (Level 0)
 
@@ -476,13 +478,14 @@ This document provides...
 = Another Level 0 Section Title (Part)
 ----
 
-////
-xref:sections:title-links.adoc#link[sectlinks]::
-문서 속성 `sectlinks` 가 설정되면 섹션 제목 자체 링크가 됩니다. 이 기능을 통해 독자는 해당 섹션을 쉽게 북마크할 수 있습니다.
+[NOTE]
+====
+sectlinks::
+문서 속성 `sectlinks` 이 설정되면 섹션 제목 자체가 링크입니다. 이 기능을 통해 해당 섹션에 쉽게 북마크할 수 있습니다.
 
-xref:sections:title-links.adoc#anchor[sectanchors]::
-문서 속성 `sectanchors` 가 설정되면, 마우스를 올렸을 때 섹션 제목 앞에 떠 있는 섹션 아이콘 앵커가 나타납니다. 이 기능을 통해 독자는 섹션을 쉽게 북마크할 수 있는 또 다른 방법을 이용할 수 있습니다. 섹션 제목 앵커가 올바르게 렌더링되려면 스타일시트의 지원이 필요합니다.
-////
+sectanchors::
+문서 속성 `sectanchors` 가 설정되면 마우스를 올렸을 때 섹션 제목 앞에 섹션 아이콘 앵커가 나타납니다. 이 기능을 통해 섹션을 쉽게 북마크할 수 있는 또 다른 방법으로 이용할 수 있습니다. 섹션 제목 앵커가 올바르게 렌더링되려면 스타일시트 지원이 필요합니다.
+====
 
 .독립적인 제목 (섹션 아님)
 [#ex-discrete]
@@ -502,6 +505,8 @@ This paragraph is its sibling, not its child.
 This paragraph is its sibling, not its child.
 ====
 
+
+
 == 자동 목차
 
 .문서 목차 활성화
@@ -511,11 +516,13 @@ Doc Writer <doc.writer@email.org>
 :toc:
 ----
 
-목차의 https://docs.asciidoctor.org/asciidoc/latest/toc/title/[title^], https://docs.asciidoctor.org/asciidoc/latest/toc/levels/[표시되는 섹션 깊이^], https://docs.asciidoctor.org/asciidoc/latest/toc/position/[위치^]는 사용자 정의가 가능합니다.
+목차의 https://docs.asciidoctor.org/asciidoc/latest/toc/title/[title^], https://docs.asciidoctor.org/asciidoc/latest/toc/levels/[표시되는 섹션 깊이^], https://docs.asciidoctor.org/asciidoc/latest/toc/position/[위치^] 는 사용자 정의 가능합니다.
 
-== 포함
 
-.문서 부분 포함
+
+== 파일 포함
+
+.문서 포함
 ----
 = Reference Documentation
 Lead Developer
@@ -529,7 +536,7 @@ This is documentation for project X.
 \include::example.adoc[]
 ----
 
-.태그가 지정된 영역이나 줄 단위로 내용 포함
+.태그가 지정된 영역이나 줄 단위로 포함
 ----
 // selects lines between tag::definition[] and end::definition[] lines
 \include::filename.txt[tag=definition]
@@ -537,12 +544,13 @@ This is documentation for project X.
 \include::filename.txt[lines=5..10]
 ----
 
-.URL에서 내용 포함
+.URL에서 파일 포함
 ----
 \include::https://raw.githubusercontent.com/asciidoctor/asciidoctor/main/README.adoc[]
 ----
 
-CAUTION: URL에서 콘텐츠를 포함하는 것은 잠재적으로 위험할 수 있으므로, 안전 모드가 `SECURE` 이상인 경우 이 기능은 비활성화됩니다. 안전 모드가 `SECURE` 미만인 경우, AsciiDoc 프로세서가 URL에서 콘텐츠를 읽을 수 있도록 `allow-uri-read` 속성도 설정해야 합니다.
+CAUTION: URL에서 콘텐츠를 포함하는 것은 잠재적으로 위험할 수도 있으므로 안전 모드가 `SECURE` 이상인 경우 이 기능은 비-활성화됩니다. 안전 모드가 `SECURE` 미만인 경우 AsciiDoc 프로세서가 URL에서 콘텐츠를 읽을 수 있도록 `allow-uri-read` 속성을 설정해야 합니다.
+
 
 == 목록
 
@@ -568,7 +576,7 @@ CAUTION: URL에서 콘텐츠를 포함하는 것은 잠재적으로 위험할 �
 * List item
 ====
 
-TIP: 목록을 다른 블록과 구분하기 위해 "`목록 앞뒤에 빈 줄을 반드시 넣어야 합니다.`" 인접한 두 목록을 강제로 분리하려면 두 번째 목록 위에 빈 속성 목록(예: `[]`)을 추가하거나, 첫 번째 목록 뒤에 빈 줄을 삽입한 다음 줄 주석을 추가합니다. 줄 주석을 사용할 경우, 다른 사용자에게 "`목록 구분자 역할을 한다`" 는 힌트를 주기 위해 `//-` 를 사용하는 것이 관례입니다.
+TIP: 목록을 다른 블록과 구분하기 위해 "`목록 앞뒤에 반드시 빈 줄을 넣어야 합니다!`" 인접한 두 목록을 강제로 분리하려면 두 번째 목록 위에 빈 속성 목록(예: `[]`)을 추가하거나 첫 번째 목록 뒤에 빈 줄을 삽입한 다음 주석을 추가합니다. 주석을 사용할 경우 다른 사용자에게 "`목록 구분자 역할`" 힌트를 주기 위해 `//-` 를 사용하는 것이 관례입니다.
 
 .번호 없는 목록의 최대 중첩 수준
 [#ex-ul-max]
@@ -748,7 +756,7 @@ Cloud Providers::
     . Rackspace
 ====
 
-TIP: 목록은 들여쓰기를 할 수 있습니다. 하지만 선행 공백은 무시됩니다.
+TIP: 목록은 들여쓰기를 할 수 있지만 선행 공백은 무시됩니다.
 
 .개요 목록의 복잡한 내용
 [#ex-complex]
@@ -800,9 +808,10 @@ list continuation:: a plus sign (`{plus}`) on a line by itself
 |===
 ====
 
+
 == 이미지
 
-https://docs.asciidoctor.org/asciidoc/latest/macros/images-directory/[imagesdir 속성^]을 사용하면 모든 이미지 매크로에 이미지 경로를 직접 하드코딩하지 않아도 됩니다. 이 속성 값은 절대 경로, 상대 경로 또는 URL일 수 있습니다. 이미지 대상이 상대 경로인 경우, 속성 값이 앞에 추가됩니다(즉, `imagesdir` 속성의 값을 기준으로 상대 경로로 해석됩니다). 이미지 대상이 URL이나 절대 경로인 경우, 속성 값은 앞에 추가되지 않습니다.
+https://docs.asciidoctor.org/asciidoc/latest/macros/images-directory/[imagesdir 속성^] 을 사용하면 모든 이미지 매크로에 이미지의 경로를 직접 하드코딩하지 않아도 됩니다. 이 속성 값은 절대 경로, 상대 경로 또는 URL일 수 있습니다. 이미지 대상이 상대 경로인 경우 속성 값이 앞에 추가됩니다(즉, `imagesdir` 속성의 값을 기준으로 한 상대 경로로 해석됩니다). 이미지 대상이 URL이나 절대 경로인 경우 속성 값이 추가되지 않습니다.
 
 .블록 이미지 매크로
 [#ex-image-blocks]
@@ -868,7 +877,9 @@ image:macros:sunset.jpg[Sunset,150,150,role=right] What a beautiful sunset!
 :data-uri:
 ----
 
-`data-uri` 속성이 설정되면, 문서 내의 모든 이미지(경고 아이콘 포함)는 https://developer.mozilla.org/en-US/docs/data_URIs[데이터 URI^] 형태로 문서에 임베드됩니다. `-a data-uri` 를 사용해서 명령줄 인수로 전달할 수도 있습니다.
+`data-uri` 속성이 설정되면 문서 내의 모든 이미지(경고 아이콘 포함)는 https://developer.mozilla.org/en-US/docs/data_URIs[데이터 URI^] 형태로 문서에 임베드됩니다. `-a data-uri` 를 사용해서 명령줄 인수로 전달할 수 있습니다.
+
+
 
 == 오디오
 
@@ -880,6 +891,8 @@ audio::ocean-waves.wav[start=60,opts=autoplay]
 ----
 
 매크로의 https://docs.asciidoctor.org/asciidoc/latest/macros/audio-and-video/[추가 속성 및 옵션^]을 사용해서 오디오 설정을 제어할 수 있습니다.
+
+
 
 == 동영상
 
@@ -904,9 +917,9 @@ video::67480300[vimeo]
 
 == 키보드, 버튼 및 메뉴 매크로
 
-IMPORTANT: 이 매크로를 사용하려면 문서 헤더에 `experimental` 속성을 설정해야 합니다.
+IMPORTANT: 이 매크로를 사용하려면 문서 헤더에 `:experimental:` 속성을 설정해야 합니다.
 
-.키보드 매크로
+.키보드 매크로(kbd:[)
 [#ex-kbd]
 ----
 |===
@@ -934,7 +947,7 @@ IMPORTANT: 이 매크로를 사용하려면 문서 헤더에 `experimental` 속�
 |===
 ====
 
-.메뉴 매크로
+.메뉴 매크로(menu:[)
 [#ex-menu]
 ----
 To save the file, select menu:File[Save].
@@ -950,7 +963,7 @@ To save the file, select menu:File[Save].
 Select menu:View[Zoom > Reset] to reset the zoom level to the default setting.
 ====
 
-.버튼 매크로
+.버튼 매크로(btn:[)
 [#ex-button]
 ----
 Press the btn:[OK] button when you are finished.
