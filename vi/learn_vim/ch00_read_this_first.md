@@ -1,5 +1,7 @@
 # Ch00. Read This First
 
+https://github.com/iggredible/Learn-Vim
+
 ## Why This Guide Was Written
 Vim을 배울 수 있는 곳은 많습니다: `vimtutor`는 시작하기에 좋은 곳이며, `:help` 매뉴얼에는 필요한 모든 참조 자료가 있습니다.
 
