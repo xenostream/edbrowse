@@ -28,14 +28,6 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
-++++
-<style>
-.imageblock > .title {
-    text-align: center;
-}
-</style>
-++++
-
 [preface]
 마우스 때문에 작업 속도가 느려지고 있습니다.
 
@@ -46,6 +38,14 @@ endif::[]
 팔, 어깨에 무리를 줄 수도 있습니다. 마우스를 잡는 자세에 주의를 기울이지 않으면 이런 반복적인 동작이 심각한 불편함을 야기할 수 있습니다.
 
 tmux를 사용하면 마우스 없이도 완전히 관리되는 단일 터미널 창 안에서 다음과 같은 환경을 만들 수 있습니다:
+
+++++
+<style>
+.imageblock > .title {
+    text-align: center;
+}
+</style>
+++++
 
 image::images/20261214_095544.jpg[align=center]
 
