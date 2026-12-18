@@ -1,4 +1,4 @@
-= Multi-Part Book with Special Sections
+= Getting Started with tmux
 Author Name <piljin.kwon@gmail.com>
 :experimental:
 :doctype: book
