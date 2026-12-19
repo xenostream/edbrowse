@@ -28,20 +28,6 @@ ifdef::env-github[]
 :warning-caption: :warning:
 endif::[]
 
-
-++++
-<style>
-.imageblock > .title {
-    text-align: center;
-}
-</style>
-++++
-
-
-[abstract]
-== Foreword
-
-
 == 1. Thinking in tmux
 
 https://leanpub.com/read/the-tao-of-tmux[Ref^]
@@ -52,6 +38,14 @@ https://leanpub.com/read/the-tao-of-tmux[Ref^]
 . 그래픽 영역
 
 tmux는 1980년대 터미널처럼, 고정폭 글꼴이 창 안의 직사각형 격자 형태로 표시되는 텍스트 영역에서 작동합니다.
+
+++++
+<style>
+.imageblock > .title {
+    text-align: center;
+}
+</style>
+++++
 
 image::images/20261218_210207.jpg[align=center]
 
