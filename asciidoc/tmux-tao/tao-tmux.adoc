@@ -496,6 +496,7 @@ vi와 마찬가지로, tmux는 복사 작업을 패널이 일시적으로 전환
  set-window-option -g mode-keys vi
  bind-key -t vi-copy ‘v’ begin-selection
  bind-key -t vi-copy ‘y’ copy-selection
+****
 
 “복사 모드” 외에도 tmux는 프로그래밍 방식으로 복사 및 붙여넣기를 수행할 수 있는 고급 기능이 있습니다. 이 책의 뒷부분인 ‘tmux 스크립팅’ 장의 ‘패널 내용 캡처’ 섹션에서 `$ tmux capture-pane` 명령어와, 타깃을 사용해서 패널 내용을 붙여넣기 버퍼나, `$ tmux save-buffer` 명령어를 통해 파일로 복사하는 방법에 대해 자세히 설명합니다.
 
