@@ -88,3 +88,35 @@ else
     source-highlight -f esc -s "$2" -i "$1" -o STDOUT
 fi
 ```
+
+
+
+#fish install & Setting
+https://desktray.in/linux-terminal?cpus=8
+
+apk update
+apk upgrade
+apk add fish
+
+fish   (chsh -s /usr/bin/fish)
+curl -sL https://git.io/fisher | source && fisher install jorgebucaran/fisher
+fisher install IlanCosman/tide@v6
+tide configure --auto \
+    --style=Rainbow \
+    --prompt_colors='True color' \
+    --show_time='12-hour format' \
+    --rainbow_prompt_separators=Slanted \
+    --powerline_prompt_heads=Slanted \
+    --powerline_prompt_tails=Slanted \
+    --powerline_prompt_style='Two lines, character and frame' \
+    --prompt_connection=Solid \
+    --powerline_right_prompt_frame=Yes \
+    --prompt_connection_andor_frame_color=Dark \
+    --prompt_spacing=Sparse \
+    --icons='Many icons' \
+    --transient=No
+
+
+
+One line
+Two lines, character and frame
